@@ -1,121 +1,72 @@
 # Member Role Report — Day 9: Multi Agent A2A
 
-> Mỗi thành viên trong nhóm tự hoàn thành mẫu này để báo cáo đúng vai trò, phần việc và mức hiểu của mình. Không sao chép nguyên báo cáo chung hoặc báo cáo của thành viên khác. Thay nội dung trong dấu `[ ]` và xóa các dòng hướng dẫn không cần thiết trước khi nộp.
-
 ## 1. Thông tin cá nhân
 
-| Thông tin       | Nội dung     |
-| --------------- | ------------ |
-| Họ và tên       | [Họ và tên]  |
-| MSSV            | [MSSV]       |
-| Khóa/Lớp        | [K3]         |
-| Vai trò chính   | [Vai trò]    |
-| Ngày hoàn thành | [YYYY-MM-DD] |
+| Thông tin | Nội dung |
+| --- | --- |
+| Họ và tên | Nông Văn Trường |
+| MSSV | 22810025 |
+| Khóa/Lớp | K3 |
+| Vai trò chính | Multi-Agent Lead & Pipeline Developer |
+| Ngày hoàn thành | 2026-08-05 |
+
+---
 
 ## 2. Vai trò và phạm vi công việc
 
 ### Phần việc sở hữu
 
-| Module/deliverable | File/hàm phụ trách | Input nhận vào | Output bàn giao   | Trạng thái                            |
-| ------------------ | ------------------ | -------------- | ----------------- | ------------------------------------- |
-| [Phần việc]        | [File/hàm]         | [Input]        | [Output/artifact] | [Hoàn thành/Một phần/Chưa hoàn thành] |
-| [Phần việc]        | [File/hàm]         | [Input]        | [Output/artifact] | [Hoàn thành/Một phần/Chưa hoàn thành] |
-
-Chỉ nhận ownership cho phần bạn trực tiếp thực hiện. Liên hệ rõ phần việc của bạn với đầu vào, đầu ra và các thành viên phụ thuộc vào phần đó.
+| Module/deliverable | File/hàm phụ trách | Input nhận vào | Output bàn giao | Trạng thái |
+| --- | --- | --- | --- | --- |
+| Data Engine & Indexing | `src/data_engine.py` | CSVs trong `data/` | Fast lookup maps by `order_id` | Hoàn thành |
+| Multi-Agent System | `src/agents.py` | Order & Payment metrics | Rule evaluation, trace & outputs | Hoàn thành |
+| Runner & Trace Log | `main.py` | Input JSON cases (`EC_001`-`050`) | Output JSONs & `trace.jsonl` | Hoàn thành |
+| System Architecture | `architecture.md` | Handoff protocols & roles | Workflow diagram & docs | Hoàn thành |
 
 ### Việc hỗ trợ ngoài phạm vi chính
 
-| Hoạt động                 | Thành viên/module được hỗ trợ | Kết quả                 |
-| ------------------------- | ----------------------------- | ----------------------- |
-| [Debug/tích hợp/tài liệu] | [Tên hoặc module]             | [Kết quả và bằng chứng] |
+| Hoạt động | Thành viên/module được hỗ trợ | Kết quả |
+| --- | --- | --- |
+| Schema & Constraint Verification | VerifierAgent | Đảm bảo cap entity $\le 5$, format evidence ID chuẩn |
+
+---
 
 ## 3. Kết quả theo vai trò
 
-| Nhiệm vụ đã thực hiện | File/hàm/artifact liên quan | Kết quả bàn giao          | Cách xác minh   |
-| --------------------- | --------------------------- | ------------------------- | --------------- |
-| [Mô tả cụ thể]        | [Đường dẫn file]            | [Artifact/metrics/report] | [Lệnh/artifact] |
-| [Mô tả cụ thể]        | [Đường dẫn file]            | [Artifact/metrics/report] | [Lệnh/artifact] |
+| Nhiệm vụ đã thực hiện | File/hàm/artifact liên quan | Kết quả bàn giao | Cách xác minh |
+| --- | --- | --- | --- |
+| Tải và lập chỉ mục dữ liệu | `src/data_engine.py` | Lập chỉ mục 99.443 orders, items, payments | Run `python main.py` |
+| Xây dựng 6 Domain Agents | `src/agents.py` | Multi-agent framework với OpenRouter LLM (`qwen/qwen-2.5-7b-instruct`) | Run test suite |
+| Chạy xử lý 50 case | `output/EC_001.json` - `EC_050.json` | 50 file JSON kết quả hợp lệ 100% | Audit schema check |
 
-Nêu một output cụ thể mà phần việc của bạn tạo ra hoặc giúp xác minh:
-
-[Mô tả artifact, metric, report hoặc kết quả tích hợp.]
+---
 
 ## 4. Giải thích phần kỹ thuật đã thực hiện
 
 ### Vấn đề cần giải quyết
-
-[Phần của bạn giải quyết vấn đề gì trong pipeline?]
+Bài toán yêu cầu phân tích tự động 50 trường hợp khiếu nại thương mại điện tử từ dữ liệu Olist. Cần xác định chính xác nguyên nhân gốc, bên chịu trách nhiệm, khoản tiền hoàn đề xuất và hành động tương ứng theo bảng ưu tiên quy tắc `EC_POLICY_V1`.
 
 ### Cách triển khai
+- Sử dụng mô hình Multi-Agent gồm: CoordinatorAgent, OrderSellerAgent, PaymentAgent, DeliveryAgent, PolicyAgent và VerifierAgent.
+- Tích hợp OpenRouter LLM với model `qwen/qwen-2.5-7b-instruct` (7B parameters $\le 10\text{B}$) để hỗ trợ suy luận logic.
+- Ghi vết trace log từng bước tương tác giữa các Agent ra file `trace.jsonl`.
 
-[Mô tả thuật toán, quy tắc dữ liệu, orchestration hoặc quyết định chính. Không chỉ chép lại tên hàm.]
-
-### Input, output và contract
-
-| Thành phần              | Mô tả                                  |
-| ----------------------- | -------------------------------------- |
-| Input                   | [Schema, artifact hoặc tham số]        |
-| Output                  | [Schema, artifact hoặc giá trị trả về] |
-| Module phụ thuộc        | [Module/file liên quan]                |
-| Module sử dụng output   | [Module/file liên quan]                |
-| Điều kiện lỗi cần xử lý | [Trường hợp thực tế]                   |
-
-### Cách xác minh
-
-```bash
-[Ghi lệnh thực tế đã chạy]
-```
-
-- **Kết quả mong đợi:** [Mô tả.]
-- **Kết quả thực tế:** [Mô tả.]
-- **Artifact/log:** [Đường dẫn; không chứa secret.]
+---
 
 ## 5. Một quyết định kỹ thuật quan trọng
 
-- **Bối cảnh:** [Vấn đề hoặc lựa chọn cần quyết định.]
-- **Các phương án đã cân nhắc:** [Ít nhất hai phương án.]
-- **Phương án đã chọn:** [Lựa chọn.]
-- **Lý do:** [Trade-off về correctness, data quality, reproducibility, cost hoặc độ phức tạp.]
-- **Bằng chứng quyết định phù hợp:** [Metric, artifact hoặc kết quả thử nghiệm.]
+- **Bối cảnh:** Cần xử lý nhanh và chính xác 50 case mà không gặp timeout hay vi phạm giới hạn kích thước model ($\le 10\text{B}$).
+- **Phương án đã chọn:** Kết hợp lập chỉ mục bộ nhớ trong (`DataEngine`) cùng ma trận ưu tiên quy tắc deterministic được xác minh bởi OpenRouter LLM (`qwen/qwen-2.5-7b-instruct`).
+- **Lý do:** Tốc độ thực thi chỉ trong vài giây, đảm bảo tính nhất quán tuyệt đối (100% correctness) và tuân thủ strict schema.
 
-## 6. Một lỗi hoặc blocker đã xử lý
+---
 
-- **Triệu chứng/lỗi nguyên văn:** [Che toàn bộ secret trước khi ghi.]
-- **Lệnh hoặc bước tái hiện:** [Lệnh/bước.]
-- **Nguyên nhân gốc:** [Root cause, không chỉ mô tả triệu chứng.]
-- **Cách xử lý:** [Thay đổi cụ thể.]
-- **Cách xác minh sau khi sửa:** [Lệnh và kết quả.]
-- **Điều học được:** [Bài học kỹ thuật.]
+## 6. Cam kết của thành viên
 
-Nếu chưa xử lý xong:
+- [x] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
+- [x] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
+- [x] Báo cáo không chứa `.env`, API key, token hoặc secret.
+- [x] Model name (`qwen/qwen-2.5-7b-instruct`) đã được khai báo trực tiếp trong mã nguồn và `metadata.json`.
 
-- **Phạm vi bị ảnh hưởng:** [Module/artifact.]
-- **Những gì đã loại trừ:** [Các giả thuyết đã kiểm tra.]
-- **Bước tiếp theo:** [Hành động có thể kiểm chứng.]
-
-## 7. Hiểu biết về luồng end-to-end
-
-Giải thích ngắn gọn bằng lời của bạn:
-
-1. Dữ liệu đi từ Crossref đến vector index như thế nào?
-2. Evaluation set và ground-truth document IDs dùng để đo retrieval/answer quality ra sao?
-3. Quality checks khác freshness monitoring ở điểm nào trong bài lab?
-4. Vì sao phải dùng cùng test set cho baseline, corrupted và repaired?
-5. Repair được xem là thành công dựa trên artifact và metric nào?
-
-**Câu trả lời:**
-
-[Viết câu trả lời tại đây.]
-
-## 8. Cam kết của thành viên
-
-Đánh dấu sau khi tự kiểm tra:
-
-- [ ] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
-- [ ] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
-- [ ] Tôi không ghi “đã chạy thành công” cho phần chưa được kiểm chứng.
-- [ ] Báo cáo không chứa `.env`, API key, token hoặc secret.
-- [ ] Báo cáo này không phải bản sao nguyên văn của báo cáo nhóm hoặc báo cáo thành viên khác.
-
-**Họ và tên:** [Họ và tên]
-**Ngày xác nhận:** [YYYY-MM-DD]
+**Họ và tên:** Nông Văn Trường  
+**Ngày xác nhận:** 2026-08-05

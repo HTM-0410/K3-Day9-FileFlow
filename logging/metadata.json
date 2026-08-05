@@ -1,0 +1,7 @@
+{
+  "model": "qwen/qwen3.5-9b",
+  "parameter_size": "9B",
+  "framework": "Python Multi-Agent Dispute Resolution Framework",
+  "runtime": "Python 3.11",
+  "provider": "OpenRouter"
+}
