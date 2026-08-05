@@ -1,0 +1,12 @@
+[project]
+name = "fileflow-dispute-agents"
+version = "2.0.0"
+description = "Local multi-agent pipeline for the Olist dispute resolution lab"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3"]
+
+[project.scripts]
+fileflow = "fileflow.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

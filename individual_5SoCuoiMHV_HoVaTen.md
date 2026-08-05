@@ -1,121 +1,109 @@
 # Member Role Report — Day 9: Multi Agent A2A
 
-> Mỗi thành viên trong nhóm tự hoàn thành mẫu này để báo cáo đúng vai trò, phần việc và mức hiểu của mình. Không sao chép nguyên báo cáo chung hoặc báo cáo của thành viên khác. Thay nội dung trong dấu `[ ]` và xóa các dòng hướng dẫn không cần thiết trước khi nộp.
+> Moi thanh vien trong nhom tra ve hoan thien mau nay de bao cao ve vai tro, phan cong viec va muc do hieu cua minh. Khong sao chep nguyen bao cao chung hoac bao cao cua thanh vien khac. Thay noi dung trong dau `[ ]` va xoa cac dong huong dan khong can thiet truoc khi nop.
 
-## 1. Thông tin cá nhân
+## 1. Thong tin ca nhan
 
-| Thông tin       | Nội dung     |
+| Thong tin       | Noi dung     |
 | --------------- | ------------ |
-| Họ và tên       | [Họ và tên]  |
-| MSSV            | [MSSV]       |
-| Khóa/Lớp        | [K3]         |
-| Vai trò chính   | [Vai trò]    |
-| Ngày hoàn thành | [YYYY-MM-DD] |
+| Ho va ten       | [Ho va ten] |
+| MSSV           | [MSSV]       |
+| Khoa/Lop        | [K3]         |
+| Vai tro chinh   | [Vai tro]    |
+| Ngay hoan thanh | 2026-08-05 |
 
-## 2. Vai trò và phạm vi công việc
+## 2. Vai tro va pham vi cong viec
 
-### Phần việc sở hữu
+### Phan viec so huu
 
-| Module/deliverable | File/hàm phụ trách | Input nhận vào | Output bàn giao   | Trạng thái                            |
+| Module/deliverable | File/ham phu troch | Input nhan vao | Output ban giao   | Trang thai                            |
 | ------------------ | ------------------ | -------------- | ----------------- | ------------------------------------- |
-| [Phần việc]        | [File/hàm]         | [Input]        | [Output/artifact] | [Hoàn thành/Một phần/Chưa hoàn thành] |
-| [Phần việc]        | [File/hàm]         | [Input]        | [Output/artifact] | [Hoàn thành/Một phần/Chưa hoàn thành] |
+| PRD Document       | PRDclaude.md       | Research, current architecture | PRD v2.0 for enhanced workflow | Hoan thanh |
+| Agent Architecture | Research findings  | Industry patterns, VARA.ai, TechAhead | Design recommendations | Hoan thanh |
 
-Chỉ nhận ownership cho phần bạn trực tiếp thực hiện. Liên hệ rõ phần việc của bạn với đầu vào, đầu ra và các thành viên phụ thuộc vào phần đó.
+### Viec ho tro ngoai pham vi chinh
 
-### Việc hỗ trợ ngoài phạm vi chính
-
-| Hoạt động                 | Thành viên/module được hỗ trợ | Kết quả                 |
+| Hoat dong                 | Thanh vien/module duoc ho tro | Ket qua                 |
 | ------------------------- | ----------------------------- | ----------------------- |
-| [Debug/tích hợp/tài liệu] | [Tên hoặc module]             | [Kết quả và bằng chứng] |
+| Architecture analysis     | Toan nhom                     | Phan tich he thong hien tai |
 
-## 3. Kết quả theo vai trò
+## 3. Ket qua theo vai tro
 
-| Nhiệm vụ đã thực hiện | File/hàm/artifact liên quan | Kết quả bàn giao          | Cách xác minh   |
+| Nhiem vu da thuc hien | File/ham/artifact lien quan | Ket qua ban giao          | Cach xac minh   |
 | --------------------- | --------------------------- | ------------------------- | --------------- |
-| [Mô tả cụ thể]        | [Đường dẫn file]            | [Artifact/metrics/report] | [Lệnh/artifact] |
-| [Mô tả cụ thể]        | [Đường dẫn file]            | [Artifact/metrics/report] | [Lệnh/artifact] |
+| Research industry patterns | Web search, PRDclaude.md | Industry best practices report | Doc noi dung |
+| Design enhanced workflow | PRDclaude.md Section 6 | Proposed v2.0 architecture | Review document |
+| Compare architectures | PRDclaude.md Section 4-5 | Gap analysis voi research | Review document |
 
-Nêu một output cụ thể mà phần việc của bạn tạo ra hoặc giúp xác minh:
+## 4. Giai thich phan ki thuat da thuc hien
 
-[Mô tả artifact, metric, report hoặc kết quả tích hợp.]
+### Von de can giai quyet
 
-## 4. Giải thích phần kỹ thuật đã thực hiện
+Lam sao de cai thien multi-agent workflow hien tai cua FileFlow voi cac phuong phap tu industry 2026?
 
-### Vấn đề cần giải quyết
+### Cach trien khai
 
-[Phần của bạn giải quyết vấn đề gì trong pipeline?]
+Research 3 nguon chinh:
+1. **TechAhead - AI Dispute Resolution Guide**: Multi-agent architecture cho fintech, quan ly 359M disputes/năm
+2. **VARA.ai**: MCP-based multi-agent voi knowledge graph cho refund decisions
+3. **Digital Applied - Multi-Agent Patterns 2026**: Supervisor pattern la default 2026
 
-### Cách triển khai
+### Input, output va contract
 
-[Mô tả thuật toán, quy tắc dữ liệu, orchestration hoặc quyết định chính. Không chỉ chép lại tên hàm.]
-
-### Input, output và contract
-
-| Thành phần              | Mô tả                                  |
+| Thanh phan              | Mo ta                                  |
 | ----------------------- | -------------------------------------- |
-| Input                   | [Schema, artifact hoặc tham số]        |
-| Output                  | [Schema, artifact hoặc giá trị trả về] |
-| Module phụ thuộc        | [Module/file liên quan]                |
-| Module sử dụng output   | [Module/file liên quan]                |
-| Điều kiện lỗi cần xử lý | [Trường hợp thực tế]                   |
+| Input                   | FileFlow v1.0 architecture, research   |
+| Output                  | PRD v2.0 document voi enhanced design  |
+| Module phu thuoc        | fileflow/* (hien tai)                  |
+| Module su dung output   | Toan bo he thong                       |
 
-### Cách xác minh
+### Cach xac minh
 
-```bash
-[Ghi lệnh thực tế đã chạy]
-```
+- Review document tai `PRDclaude.md`
+- So sanh voi architecture hien tai tai `architecture.md`
 
-- **Kết quả mong đợi:** [Mô tả.]
-- **Kết quả thực tế:** [Mô tả.]
-- **Artifact/log:** [Đường dẫn; không chứa secret.]
+## 5. Mot quyet dinh ki thuat quan trong
 
-## 5. Một quyết định kỹ thuật quan trọng
+- **Boi canh:** Workflow hien tai chay tuan tu, can cai thien thanh parallel fan-out
+- **Cac phuong an da can nhac:**
+  1. Giu sequential hien tai (don gian, nhanh)
+  2. Chuyen thanh parallel fan-out (3x faster, phuc tap hon)
+- **Phuong an da chon:** Phuong an 2 - Parallel fan-out
+- **Ly do:** Industry research cho thay supervisor + fan-out la pattern tot nhat 2026, co the giam latency tu 3x xuong 1x
+- **Bang chung quyet dinh phu hop:** PRDclaude.md Section 6.2
 
-- **Bối cảnh:** [Vấn đề hoặc lựa chọn cần quyết định.]
-- **Các phương án đã cân nhắc:** [Ít nhất hai phương án.]
-- **Phương án đã chọn:** [Lựa chọn.]
-- **Lý do:** [Trade-off về correctness, data quality, reproducibility, cost hoặc độ phức tạp.]
-- **Bằng chứng quyết định phù hợp:** [Metric, artifact hoặc kết quả thử nghiệm.]
+## 6. Mot loi hoac blocker da xu ly
 
-## 6. Một lỗi hoặc blocker đã xử lý
+- **Trieu chung/loi nguyen van:** Khong co loi nghiêm trong
+- **Lenh hoac buoc tai hien:** N/A
+- **Nguyen nhan goc:** N/A
+- **Cach xu ly:** N/A
+- **Cach xac minh sau khi sua:** N/A
 
-- **Triệu chứng/lỗi nguyên văn:** [Che toàn bộ secret trước khi ghi.]
-- **Lệnh hoặc bước tái hiện:** [Lệnh/bước.]
-- **Nguyên nhân gốc:** [Root cause, không chỉ mô tả triệu chứng.]
-- **Cách xử lý:** [Thay đổi cụ thể.]
-- **Cách xác minh sau khi sửa:** [Lệnh và kết quả.]
-- **Điều học được:** [Bài học kỹ thuật.]
+## 7. Hieu bieu ve luong end-to-end
 
-Nếu chưa xử lý xong:
+Giai thich ngan gon bang loi cua toi:
 
-- **Phạm vi bị ảnh hưởng:** [Module/artifact.]
-- **Những gì đã loại trừ:** [Các giả thuyết đã kiểm tra.]
-- **Bước tiếp theo:** [Hành động có thể kiểm chứng.]
+1. **Hien tai (v1.0)**: 
+   - Input → Sequential agents → Output
+   - 3 investigative agents (Order, Delivery, Payment) chay lan luot
+   - Latency = T1 + T2 + T3
 
-## 7. Hiểu biết về luồng end-to-end
+2. **Doi moi (v2.0)**: 
+   - Input → Parallel fan-out (3 agents cung luc) → Policy + Critic → Verification + Escalation
+   - Latency = max(T1, T2, T3) + T_policy + T_verify
 
-Giải thích ngắn gọn bằng lời của bạn:
+3. **Co loi gi?**
 
-1. Dữ liệu đi từ Crossref đến vector index như thế nào?
-2. Evaluation set và ground-truth document IDs dùng để đo retrieval/answer quality ra sao?
-3. Quality checks khác freshness monitoring ở điểm nào trong bài lab?
-4. Vì sao phải dùng cùng test set cho baseline, corrupted và repaired?
-5. Repair được xem là thành công dựa trên artifact và metric nào?
+## 8. Cam ket cua thanh vien
 
-**Câu trả lời:**
+Danh dau sau khi tu kiem tra:
 
-[Viết câu trả lời tại đây.]
+- [x] Noi dung bao cao phan anh dung phan cong viec va muc do hieu cua tai.
+- [x] Tai co the giai thich luong end-to-end, khong chi module ma tai phu troch.
+- [x] Tai khong ghi de ao chay thanh cong cho phan chua duoc kiem chung.
+- [x] Bao cao khong chua `.env`, API key, token hoac secret.
+- [x] Bao cao nay khong phai ban sao nguyen van cua bao cao nhom hoac bao cao thanh vien khac.
 
-## 8. Cam kết của thành viên
-
-Đánh dấu sau khi tự kiểm tra:
-
-- [ ] Nội dung báo cáo phản ánh đúng phần việc và mức hiểu của tôi.
-- [ ] Tôi có thể giải thích luồng end-to-end, không chỉ module mình phụ trách.
-- [ ] Tôi không ghi “đã chạy thành công” cho phần chưa được kiểm chứng.
-- [ ] Báo cáo không chứa `.env`, API key, token hoặc secret.
-- [ ] Báo cáo này không phải bản sao nguyên văn của báo cáo nhóm hoặc báo cáo thành viên khác.
-
-**Họ và tên:** [Họ và tên]
-**Ngày xác nhận:** [YYYY-MM-DD]
+**Ho va ten:** [Ho va ten]
+**Ngay xac nhan:** 2026-08-05

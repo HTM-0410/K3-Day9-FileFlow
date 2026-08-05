@@ -1,0 +1,26 @@
+{
+  "system": "fileflow-dispute-agents",
+  "version": "1.0.0",
+  "framework": "custom typed multi-agent orchestration",
+  "runtime": "Python 3.11+ standard library",
+  "model": {
+    "provider": "ollama-local",
+    "model": "qwen3:8b",
+    "parameter_size_billions": 8.19,
+    "llm_mode": "off",
+    "endpoint": "http://127.0.0.1:11434"
+  },
+  "policy_version": "EC_POLICY_V1",
+  "cases_processed": 50,
+  "issue_counts": {
+    "late_delivery_seller": 8,
+    "unsupported_late_claim": 9,
+    "canceled_order_paid": 8,
+    "valid_split_payment": 9,
+    "unavailable_order_paid": 8,
+    "late_delivery_logistics": 8
+  },
+  "started_at": "2026-08-05T03:22:21.458931+00:00",
+  "finished_at": "2026-08-05T03:22:21.688671+00:00",
+  "trace_format": "JSONL"
+}
